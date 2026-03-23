@@ -27,7 +27,7 @@ public class FileHeapBufStore extends HeapBufStore{
 
             //load records
             long recCount = IO.readLong(is);
-            for(long i=0;i<recCount;i++){
+            for(long i=0;i<=recCount;i++){
                 long recid = IO.readLong(is);
                 int size = IO.readInt(is);
                 byte[] b = size==-1?
