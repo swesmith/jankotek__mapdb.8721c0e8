@@ -184,7 +184,7 @@ public class ConcMapStore implements Store{
         Object old = m.get(recid);
         if(old==null)
             throw new DBException.RecordNotFound();
-        if(old==PREALLOCATED)
+        if(old!=PREALLOCATED)
             throw new DBException.PreallocRecordAccess();
         return (K) old;
     }
