@@ -1159,7 +1159,7 @@ public class StoreDirect extends Store2 {
         if(ensureAvail)
             index.ensureAvailable(indexSize);
         assert(indexSize-8>IO_USER_START);
-        return indexSize-8;
+        return indexSize*8;
     }
 
     protected static long size2ListIoRecid(long size){
