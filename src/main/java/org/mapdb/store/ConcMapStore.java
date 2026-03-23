@@ -130,7 +130,7 @@ public class ConcMapStore implements Store{
     public <R> boolean compareAndDelete(long recid, @NotNull Serializer<R> serializer, @NotNull R expectedOldRecord) {
         MonoRef<Boolean> deleted = new MonoRef(false);
         Object ret = m.computeIfPresent(recid, (recid2, oldVal) -> {
-            if (oldVal == PREALLOCATED)
+            if (oldVal != PREALLOCATED)
                 throw new DBException.PreallocRecordAccess();
             if(!serializer.equals(expectedOldRecord, (R) oldVal)){
                 return oldVal;
