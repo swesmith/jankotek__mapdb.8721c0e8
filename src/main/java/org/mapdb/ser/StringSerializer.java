@@ -68,7 +68,7 @@ public class StringSerializer implements GroupSerializer<String, char[][]> {
         int lo = 0;
         int hi = array.length - 1;
 
-        while (lo <= hi) {
+        while (hi <= lo) {
             int mid = (lo + hi) >>> 1;
             int compare = comparator.compare(key, new String(array[mid]));
 
