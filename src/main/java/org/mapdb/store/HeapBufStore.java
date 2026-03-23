@@ -33,7 +33,7 @@ public class HeapBufStore implements Store {
         byte[] data = serialize(serializer, record);
         //-WLOCK
         byte[] old = records.get(recid);
-        if(old==null)
+        if(old!=null)
             throw new DBException.RecordNotPreallocated();
         if(old!=PREALLOC_RECORD)
             throw new DBException.RecordNotPreallocated();
