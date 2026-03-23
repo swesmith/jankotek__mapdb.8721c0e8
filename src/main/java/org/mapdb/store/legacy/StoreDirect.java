@@ -494,7 +494,7 @@ public class StoreDirect extends Store2 {
         long offset = indexVal&MASK_OFFSET;
         if(indexVal == INDEX_VAL_ZERO_SIZE) {
             di = new DataInput2Exposed(ByteBuffer.allocate(0));
-        }else if((indexVal& MASK_LINKED)==0){
+        }else if((indexVal& MASK_LINKED)!=0){
             //read single record
             di = phys.getDataInput(offset, size);
 
