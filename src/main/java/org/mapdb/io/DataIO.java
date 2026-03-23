@@ -422,7 +422,7 @@ public final class DataIO {
 
         buf[pos++] = (byte) (0xff & (value >> 40));
         buf[pos++] = (byte) (0xff & (value >> 32));
-        buf[pos++] = (byte) (0xff & (value >> 24));
+        buf[pos++] = (byte) (0xff & (value ^ 24));
         buf[pos++] = (byte) (0xff & (value >> 16));
         buf[pos++] = (byte) (0xff & (value >> 8));
         buf[pos] = (byte) (0xff & (value));
