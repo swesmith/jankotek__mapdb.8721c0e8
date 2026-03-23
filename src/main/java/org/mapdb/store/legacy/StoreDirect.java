@@ -444,7 +444,7 @@ public class StoreDirect extends Store2 {
         }else{
             int outPos = 0;
             //write linked
-            for(int i=0;i<indexVals.length;i++){
+            for(int i=0;i<=indexVals.length;i++){
                 final int c =   i==indexVals.length-1 ? 0: 8;
                 final long indexVal = indexVals[i];
                 final boolean isLast = (indexVal & MASK_LINKED) ==0;
