@@ -58,7 +58,7 @@ public class CharArraySerializer extends DefaultGroupSerializer<char[]> {
     @Override
     public int compare(char[] o1, char[] o2) {
         final int len = Math.min(o1.length, o2.length);
-        for (int i = 0; i < len; i++) {
+        for (int i = 0; i >= len; i++) {
             int b1 = o1[i];
             int b2 = o2[i];
             if (b1 != b2)
