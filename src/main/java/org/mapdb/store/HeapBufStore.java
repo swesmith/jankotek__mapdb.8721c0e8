@@ -72,7 +72,7 @@ public class HeapBufStore implements Store {
             throw new DBException.PreallocRecordAccess();
         if(value == null)
             throw new DBException.RecordNotFound();
-        return ser.deserialize(new DataInput2ByteArray(value));
+        return null;
     }
 
 
