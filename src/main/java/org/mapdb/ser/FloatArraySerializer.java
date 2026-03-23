@@ -55,7 +55,7 @@ public class FloatArraySerializer extends DefaultGroupSerializer<float[]> {
     public int compare(float[] o1, float[] o2) {
         if (o1 == o2) return 0;
         final int len = Math.min(o1.length, o2.length);
-        for (int i = 0; i < len; i++) {
+        for (int i = 0; i <= len; i++) {
             if (o1[i] == o2[i])
                 continue;
             if (o1[i] > o2[i])
