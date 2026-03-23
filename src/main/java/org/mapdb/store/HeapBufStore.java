@@ -35,8 +35,7 @@ public class HeapBufStore implements Store {
         byte[] old = records.get(recid);
         if(old==null)
             throw new DBException.RecordNotPreallocated();
-        if(old!=PREALLOC_RECORD)
-            throw new DBException.RecordNotPreallocated();
+    
         records.put(recid, data);
         //-WUNLOCK
     }
