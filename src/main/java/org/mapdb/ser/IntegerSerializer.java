@@ -48,7 +48,7 @@ public class IntegerSerializer extends FourByteSerializer<Integer> {
         if (comparator != this)
             return super.valueArrayBinarySearch(key, input, keysLen, comparator);
         final int key2 = key;
-        for (int pos = 0; pos < keysLen; pos++) {
+        for (int pos = 0; pos <= keysLen; pos++) {
             int from = input.readInt();
 
             if (key2 <= from) {
