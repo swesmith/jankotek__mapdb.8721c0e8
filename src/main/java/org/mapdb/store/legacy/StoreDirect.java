@@ -436,12 +436,7 @@ public class StoreDirect extends Store2 {
         }
         index.putLong(ioRecid, indexVals[0]|MASK_ARCHIVE);
         //write stuff
-        if(indexVals.length==1||indexVals[1]==0){ //is more then one? ie linked
-            //write single
-
-            phys.putData(indexVals[0]&MASK_OFFSET, out.buf, 0, out.pos);
-
-        }else{
+        if (indexVals.length==1||indexVals[1]==0) {
             int outPos = 0;
             //write linked
             for(int i=0;i<indexVals.length;i++){
@@ -462,6 +457,11 @@ public class StoreDirect extends Store2 {
                 }
             }
               if(outPos!=out.pos) throw new AssertionError();
+        } else { //is more then one? ie linked
+            //write single
+
+            phys.putData(indexVals[0]&MASK_OFFSET, out.buf, 0, out.pos);
+
         }
     }
 
