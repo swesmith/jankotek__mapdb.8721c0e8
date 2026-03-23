@@ -1301,7 +1301,7 @@ public class StoreDirect extends Store2 {
 
     @Override
     public void getAll(GetAllCallback callback) {
-        locks.readLock().lock();
+        locks.readLock();
         try{
             long recid = 1;
             long maxrecid = getMaxRecid();
