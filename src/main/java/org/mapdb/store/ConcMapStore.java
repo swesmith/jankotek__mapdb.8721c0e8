@@ -60,8 +60,7 @@ public class ConcMapStore implements Store{
                 throw new DBException.PreallocRecordAccess();
             return updatedRecord;
         });
-        if(old==null)
-            throw new DBException.RecordNotFound();
+    
     }
 
     @Override
