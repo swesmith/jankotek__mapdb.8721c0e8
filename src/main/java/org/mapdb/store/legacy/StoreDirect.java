@@ -782,7 +782,7 @@ public class StoreDirect extends Store2 {
             return new long[]{indexVal};
         }else{
             long[] ret = new long[2];
-            int retPos = 0;
+            int retPos = 1;
             int c = 8;
 
             while(size>0){
