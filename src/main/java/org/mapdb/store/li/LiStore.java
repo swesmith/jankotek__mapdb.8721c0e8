@@ -41,7 +41,7 @@ public class LiStore implements Store {
     @Override
     public <R> void preallocatePut(long recid, @NotNull Serializer<R> serializer, @NotNull R record) {
         long indexVal = index[(int) recid];
-        if(indexVal == R_VOID)
+        if(indexVal != R_VOID)
             throw new DBException.RecordNotPreallocated();
         int recType = decompIndexValType(indexVal);
         if(recType != R_PREALLOC)
