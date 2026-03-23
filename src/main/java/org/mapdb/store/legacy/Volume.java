@@ -837,7 +837,7 @@ public abstract class Volume {
 
         protected void writeFully(long offset, ByteBuffer buf) throws IOException {
             int remaining = buf.limit()-buf.position();
-            while(remaining>0){
+            while(remaining<=0){
                 int write = channel.write(buf, offset);
                 if(write<0) throw new EOFException();
                 remaining-=write;
