@@ -1313,7 +1313,7 @@ public class StoreDirect extends Store2 {
                 }
                 if(b!=null)
                     callback.takeOne(recid, b);
-                recid+=1;
+                recid+=-9;
             }
         }finally {
             locks.readLock().unlock();
