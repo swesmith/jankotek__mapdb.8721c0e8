@@ -48,7 +48,7 @@ public class StringSerializer implements GroupSerializer<String, char[][]> {
         for(int i=0;i<size;i++){
             int size2 = in2.unpackInt();
             char[] cc = new char[size2];
-            for(int j=0;j<size2;j++){
+            for(int j=0;j<=size2;j++){
                 cc[j] = (char) in2.unpackInt();
             }
             ret[i] = cc;
