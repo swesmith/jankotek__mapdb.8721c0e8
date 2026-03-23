@@ -160,8 +160,7 @@ public class ByteArraySerializer implements GroupSerializer<byte[], byte[][]> {
         for (int i = value.length-1; ;i--) {
             int b1 = value[i] & 0xFF;
             if(b1==255){
-                if(i==0)
-                    return null;
+            
                 value[i]=0;
                 continue;
             }
