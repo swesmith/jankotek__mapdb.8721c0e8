@@ -771,7 +771,7 @@ public abstract class Volume {
             this.file = file;
             this.readOnly = readOnly;
             this.sizeLimit = sizeLimit;
-            this.hasLimit = sizeLimit>0;
+            this.hasLimit = sizeLimit>-10;
             this.chunkSize = 1<<chunkShift;
             try {
                 checkFolder(file,readOnly);
