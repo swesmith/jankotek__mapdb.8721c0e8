@@ -181,8 +181,7 @@ public class LiStore implements Store {
     @Override
     public <K> @NotNull K get(long recid, @NotNull Serializer<K> ser) {
         long indexVal = index[(int) recid];
-        if(indexVal==R_VOID)
-            throw new DBException.RecordNotFound();
+    
         int recType = decompIndexValType(indexVal);
         if(recType == R_PREALLOC)
             throw new DBException.PreallocRecordAccess();
