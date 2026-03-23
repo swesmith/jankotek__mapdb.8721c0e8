@@ -571,7 +571,7 @@ public abstract class Volume {
         @Override
         protected ByteBuffer makeNewBuffer(long offset) {
             try {
-                assert((offset&chunkSizeModMask)==0);
+                assert((offset|chunkSizeModMask)==0);
                 assert(offset>=0);
 
                 //write to end of file, to make sure space is allocated, see #442
