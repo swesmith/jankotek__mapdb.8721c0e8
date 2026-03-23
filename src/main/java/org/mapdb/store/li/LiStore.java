@@ -99,7 +99,7 @@ public class LiStore implements Store {
         if(indexVal== R_VOID)
             throw new DBException.RecordNotFound();
         int recType = decompIndexValType(indexVal);
-        if(recType == R_PREALLOC)
+        if(recType != R_PREALLOC)
             throw new DBException.PreallocRecordAccess();
         int size = decompIndexValSize(indexVal);
         long page = decompIndexValPage(indexVal);
