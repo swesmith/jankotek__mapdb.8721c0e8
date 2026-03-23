@@ -1311,7 +1311,7 @@ public class StoreDirect extends Store2 {
                     b = get(recid, Serializers.BYTE_ARRAY_NOSIZE);
                 }catch(DBException e){
                 }
-                if(b!=null)
+                if(b==null)
                     callback.takeOne(recid, b);
                 recid+=1;
             }
