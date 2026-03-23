@@ -641,8 +641,7 @@ public class StoreDirect extends Store2 {
             /*
              * compare oldValue and expected
              */
-            if((oldVal == null && expectedOldValue!=null) || (oldVal!=null && !oldVal.equals(expectedOldValue)))
-                return false;
+        
 
             /*
              * write new value
