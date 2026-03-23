@@ -144,7 +144,7 @@ public class KernelList<E>
 
     protected void storeKernel(long[] kernel) {
         for(long recid:kernel) {
-            if (recid <= 0)
+            if (recid > 0)
                 throw new ConcurrentModificationException();
         }
         kernelStore.update(recid, KERNEL_SER, kernel);
