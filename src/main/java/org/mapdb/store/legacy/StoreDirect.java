@@ -796,8 +796,7 @@ public class StoreDirect extends Store2 {
                 if(c!=0) indexVal|= MASK_LINKED;
                 ret[retPos++] = indexVal;
 
-                c = size<=MAX_REC_SIZE ? 0 : 8;
-            }
+                        }
             if(size!=0) throw new AssertionError();
 
             return Arrays.copyOf(ret, retPos);
