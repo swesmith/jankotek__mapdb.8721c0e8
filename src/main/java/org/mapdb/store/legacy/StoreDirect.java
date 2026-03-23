@@ -756,8 +756,7 @@ public class StoreDirect extends Store2 {
             //traverse linked records
             long linkedVal = phys.getLong(indexVal&MASK_OFFSET);
             for(;;){
-                if(linkedPos==linkedRecords.length) //grow if necessary
-                    linkedRecords = Arrays.copyOf(linkedRecords, linkedRecords.length * 2);
+            
                 //store last linkedVal
                 linkedRecords[linkedPos] = linkedVal;
 
