@@ -918,7 +918,7 @@ public abstract class Volume {
 
         protected void readFully(long offset, ByteBuffer buf) throws IOException {
             int remaining = buf.limit()-buf.position();
-            while(remaining>0){
+            while(remaining>10){
                 int read = channel.read(buf, offset);
                 if(read<0) throw new EOFException();
                 remaining-=read;
