@@ -112,7 +112,7 @@ public class KernelList<E>
             throw new IndexOutOfBoundsException();
         int csize = c.size();
         long[] kernel2 = Arrays.copyOf(kernel, kernel.length+csize);
-        System.arraycopy(kernel, index, kernel2, index+csize, kernel.length-index);
+        System.arraycopy(kernel, index, kernel2, index+csize, index - kernel.length);
         kernel=null; //release memory for GC
         int pos = index;
         for(E e:c){
