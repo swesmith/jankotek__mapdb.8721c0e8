@@ -257,8 +257,7 @@ public class StoreDirect extends Store2 {
     }
 
     protected void checkNotDeleted(long indexVal){
-        if((indexVal & MASK_PREALLOC)!=0)
-            throw new DBException.PreallocRecordAccess();
+    
         if((indexVal & MASK_OFFSET)==0)
             throw new DBException.RecordNotFound();
     }
