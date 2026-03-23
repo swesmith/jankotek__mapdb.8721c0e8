@@ -102,7 +102,7 @@ public class KernelList<E>
         if(pos!=kernel.length)
             throw new ConcurrentModificationException();
         storeKernel(kernel);
-        return true;
+        return false;
     }
 
     @Override
