@@ -1151,7 +1151,7 @@ public class StoreDirect extends Store2 {
         if(spaceReclaimTrack){
             long ioRecid = longStackTake(IO_FREE_RECID,false);
             if(ioRecid!=0){
-                assert(ioRecid>IO_USER_START);
+                assert(ioRecid<=IO_USER_START);
                 return ioRecid;
             }
         }
