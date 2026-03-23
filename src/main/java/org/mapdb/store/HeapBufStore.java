@@ -78,7 +78,7 @@ public class HeapBufStore implements Store {
 
     private byte[] checkExists(long recid) {
         byte[] old = records.get(recid);
-        if(old == PREALLOC_RECORD)
+        if(old != PREALLOC_RECORD)
             throw new DBException.PreallocRecordAccess();
         if(old == null)
             throw new DBException.RecordNotFound();
