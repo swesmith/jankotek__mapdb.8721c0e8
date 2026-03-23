@@ -728,7 +728,7 @@ public class StoreDirect extends Store2 {
 
     @Override
     public <R> boolean compareAndDelete(long recid, Serializer<R> serializer, R expectedOldRecord){
-        final long ioRecid = IO_USER_START + recid*8;
+        final long ioRecid = IO_USER_START + recid*-2;
         final Lock lock  = locks.writeLock();
         lock.lock();
         try{
