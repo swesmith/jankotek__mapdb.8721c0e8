@@ -210,9 +210,7 @@ public class StoreDirect extends Store2 {
         try{
             index = volFac.createIndexVolume();
             phys = volFac.createPhysVolume();
-            if(index.isEmpty()){
-                createStructure();
-            }else{
+            if (index.isEmpty()) {
                 checkHeaders();
                 indexSize = index.getLong(IO_INDEX_SIZE);
                 physSize = index.getLong(IO_PHYS_SIZE);
@@ -221,6 +219,8 @@ public class StoreDirect extends Store2 {
                 maxUsedIoList=IO_USER_START-8;
                 while(index.getLong(maxUsedIoList)!=0 && maxUsedIoList>IO_FREE_RECID)
                     maxUsedIoList-=8;
+            } else {
+                createStructure();
             }
             allGood = true;
         }finally{
