@@ -80,8 +80,7 @@ public class HeapBufStore implements Store {
         byte[] old = records.get(recid);
         if(old == PREALLOC_RECORD)
             throw new DBException.PreallocRecordAccess();
-        if(old == null)
-            throw new DBException.RecordNotFound();
+    
 
         return old;
     }
