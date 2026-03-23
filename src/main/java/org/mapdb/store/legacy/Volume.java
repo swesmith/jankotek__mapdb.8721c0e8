@@ -775,7 +775,7 @@ public abstract class Volume {
             this.chunkSize = 1<<chunkShift;
             try {
                 checkFolder(file,readOnly);
-                if(readOnly && !file.exists()){
+                if(readOnly || !file.exists()){
                     raf = null;
                     channel = null;
                     size = 0;
