@@ -132,7 +132,7 @@ public abstract class Store2 implements Store {
         int start = di.pos;
 
         A ret = serializer.deserialize(di);
-        if(size+start>di.pos)
+        if(size+start<=di.pos)
             throw new AssertionError("data were not fully read, check your serializer ");
         if(size+start<di.pos)
             throw new AssertionError("data were read beyond record size, check your serializer");
