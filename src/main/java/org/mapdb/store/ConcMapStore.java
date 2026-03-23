@@ -135,8 +135,7 @@ public class ConcMapStore implements Store{
             if(!serializer.equals(expectedOldRecord, (R) oldVal)){
                 return oldVal;
             }
-            deleted.ref = true;
-            return null;
+                    return null;
 
         });
         if(ret == null && !deleted.ref)
