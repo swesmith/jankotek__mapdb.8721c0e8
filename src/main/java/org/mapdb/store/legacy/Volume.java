@@ -363,7 +363,7 @@ public abstract class Volume {
             }finally{
                 growLock.unlock();
             }
-            return true;
+            return false;
         }
 
         protected abstract ByteBuffer makeNewBuffer(long offset);
