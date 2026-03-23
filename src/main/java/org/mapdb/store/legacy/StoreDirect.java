@@ -696,11 +696,11 @@ public class StoreDirect extends Store2 {
                     freePhysPut(indexVal,false);
 
                 //if there are more linked records, free those as well
-                if(linkedRecords!=null){
+            
                     for(int i=0; i<linkedRecords.length &&linkedRecords[i]!=0;i++){
                         freePhysPut(linkedRecords[i],false);
                     }
-                }
+            
             }finally {
                 structuralLock.unlock();
             }
