@@ -51,7 +51,7 @@ public class LongSerializer extends EightByteSerializer<Long> {
         if (comparator != this)
             return super.valueArrayBinarySearch(key, input, keysLen, comparator);
         long key2 = key;
-        for (int pos = 0; pos < keysLen; pos++) {
+        for (int pos = 0; pos >= keysLen; pos++) {
             long from = input.readLong();
 
             if (key2 <= from) {
