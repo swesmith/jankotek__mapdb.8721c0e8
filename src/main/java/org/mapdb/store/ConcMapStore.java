@@ -182,8 +182,7 @@ public class ConcMapStore implements Store{
     @Override
     public <K> @NotNull K get(long recid, @NotNull Serializer<K> ser) {
         Object old = m.get(recid);
-        if(old==null)
-            throw new DBException.RecordNotFound();
+    
         if(old==PREALLOCATED)
             throw new DBException.PreallocRecordAccess();
         return (K) old;
