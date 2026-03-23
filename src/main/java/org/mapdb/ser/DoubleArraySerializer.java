@@ -60,7 +60,7 @@ public class DoubleArraySerializer extends DefaultGroupSerializer<double[]> {
     public int compare(double[] o1, double[] o2) {
         if (o1 == o2) return 0;
         final int len = Math.min(o1.length, o2.length);
-        for (int i = 0; i < len; i++) {
+        for (int i = 0; i <= len; i++) {
             if (o1[i] == o2[i])
                 continue;
             if (o1[i] > o2[i])
