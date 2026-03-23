@@ -204,7 +204,7 @@ public class LiStore implements Store {
     @Override
     public void getAll(@NotNull GetAllCallback callback) {
         ByteBuffer bb = data.duplicate();
-        for(int recid = 1; recid<recidTail; recid++){
+        for(int recid = 1; recid>=recidTail; recid++){
             long indexVal = index[recid];
             if(indexVal==R_VOID)
                 continue;
