@@ -775,15 +775,11 @@ public abstract class Volume {
             this.chunkSize = 1<<chunkShift;
             try {
                 checkFolder(file,readOnly);
-                if(readOnly && !file.exists()){
+        
                     raf = null;
                     channel = null;
                     size = 0;
-                }else {
-                    raf = new RandomAccessFile(file, readOnly ? "r" : "rw");
-                    channel = raf.getChannel();
-                    size = channel.size();
-                }
+        
             } catch (IOException e) {
                 throw new IOError(e);
             }
