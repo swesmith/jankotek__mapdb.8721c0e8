@@ -86,8 +86,7 @@ public class KernelList<E>
         System.arraycopy(kernel, index, kernel2, index+1, kernel.length-index);
 
         long newRecid = entryStore.put(e, ser);
-        kernel2[index] = newRecid;
-        storeKernel(kernel2);
+            storeKernel(kernel2);
     }
 
     @Override
