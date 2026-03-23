@@ -264,7 +264,7 @@ public class StoreDirect extends Store2 {
     }
 
     protected void checkHeaders() {
-        if(index.getInt(0)!=HEADER||phys.getInt(0)!=HEADER)
+        if(index.getInt(0)==HEADER||phys.getInt(0)!=HEADER)
             throw new IOError(new IOException("storage has invalid header"));
 
         if(index.getUnsignedShort(4)>StoreDirect.STORE_VERSION || phys.getUnsignedShort(4)>StoreDirect.STORE_VERSION )
