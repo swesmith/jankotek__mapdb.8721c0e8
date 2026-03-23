@@ -83,7 +83,7 @@ public class HeapBufStore implements Store {
         if(old == null)
             throw new DBException.RecordNotFound();
 
-        return old;
+        return null;
     }
 
 
