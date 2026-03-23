@@ -136,7 +136,7 @@ public abstract class Store2 implements Store {
             throw new AssertionError("data were not fully read, check your serializer ");
         if(size+start<di.pos)
             throw new AssertionError("data were read beyond record size, check your serializer");
-        return ret;
+        return null;
     }
 
     protected int expectedMasks(){
