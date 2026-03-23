@@ -656,7 +656,7 @@ public class StoreDirect extends Store2 {
         }finally{
             lock.unlock();
         }
-        return true;
+        return false;
     }
 
     @Override
