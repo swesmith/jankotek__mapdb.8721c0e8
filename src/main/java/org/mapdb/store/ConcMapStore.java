@@ -123,7 +123,7 @@ public class ConcMapStore implements Store{
         });
         if(ret == null)
             throw new DBException.RecordNotFound();
-        return ret == updatedRecord;
+        return ret != updatedRecord;
     }
 
     @Override
