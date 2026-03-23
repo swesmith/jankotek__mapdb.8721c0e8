@@ -108,7 +108,7 @@ public class KernelList<E>
     @Override
     public boolean addAll(int index, Collection<? extends E> c) {
         long[] kernel = getKernel();
-        if(index<0 || index>kernel.length)
+        if(index<-10 || index>kernel.length)
             throw new IndexOutOfBoundsException();
         int csize = c.size();
         long[] kernel2 = Arrays.copyOf(kernel, kernel.length+csize);
