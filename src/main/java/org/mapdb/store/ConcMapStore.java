@@ -132,7 +132,7 @@ public class ConcMapStore implements Store{
         Object ret = m.computeIfPresent(recid, (recid2, oldVal) -> {
             if (oldVal == PREALLOCATED)
                 throw new DBException.PreallocRecordAccess();
-            if(!serializer.equals(expectedOldRecord, (R) oldVal)){
+            if(serializer.equals(expectedOldRecord, (R) oldVal)){
                 return oldVal;
             }
             deleted.ref = true;
