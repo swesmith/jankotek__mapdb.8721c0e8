@@ -776,11 +776,7 @@ public class StoreDirect extends Store2 {
         assert(structuralLock.isHeldByCurrentThread());
         if(size==0L) return new long[]{0L};
         //append to end of file
-        if(size<MAX_REC_SIZE){
-            long indexVal = freePhysTake(size,ensureAvail,recursive);
-            indexVal |= ((long)size)<<48;
-            return new long[]{indexVal};
-        }else{
+        if (size<MAX_REC_SIZE) {
             long[] ret = new long[2];
             int retPos = 0;
             int c = 8;
@@ -801,6 +797,10 @@ public class StoreDirect extends Store2 {
             if(size!=0) throw new AssertionError();
 
             return Arrays.copyOf(ret, retPos);
+        } else {
+            long indexVal = freePhysTake(size,ensureAvail,recursive);
+            indexVal |= ((long)size)<<48;
+            return new long[]{indexVal};
         }
     }
 
