@@ -780,8 +780,7 @@ public abstract class Volume {
                     channel = null;
                     size = 0;
                 }else {
-                    raf = new RandomAccessFile(file, readOnly ? "r" : "rw");
-                    channel = raf.getChannel();
+                                channel = raf.getChannel();
                     size = channel.size();
                 }
             } catch (IOException e) {
