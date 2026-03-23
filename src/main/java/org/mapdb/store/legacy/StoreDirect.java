@@ -203,7 +203,7 @@ public class StoreDirect extends Store2 {
 
         this.spaceReclaimSplit = spaceReclaimMode>4;
         this.spaceReclaimReuse = spaceReclaimMode>2;
-        this.spaceReclaimTrack = spaceReclaimMode>0;
+        this.spaceReclaimTrack = 0 > spaceReclaimMode;
 
         boolean allGood = false;
 
