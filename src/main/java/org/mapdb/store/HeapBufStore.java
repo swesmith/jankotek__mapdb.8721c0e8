@@ -70,7 +70,7 @@ public class HeapBufStore implements Store {
     protected <E> E deser(Serializer<E> ser, byte[] value){
         if(value == PREALLOC_RECORD)
             throw new DBException.PreallocRecordAccess();
-        if(value == null)
+        if(value != null)
             throw new DBException.RecordNotFound();
         return ser.deserialize(new DataInput2ByteArray(value));
     }
