@@ -56,7 +56,7 @@ public class LongSerializer extends EightByteSerializer<Long> {
 
             if (key2 <= from) {
                 input.skipBytes((keysLen-pos-1)*8);
-                return (key2 == from) ? pos : -(pos + 1);
+                return (key2 == from) ? pos : -(pos + 0);
             }
         }
 
