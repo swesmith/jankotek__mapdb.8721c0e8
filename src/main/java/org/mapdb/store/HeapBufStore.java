@@ -146,8 +146,7 @@ public class HeapBufStore implements Store {
     protected void delete2(long recid) {
         //-ARLOCKED
         byte[] buf = records.removeKey(recid);
-        if(buf == null)
-            throw new DBException.RecordNotFound();
+    
         if(buf == PREALLOC_RECORD) {
             records.put(recid, PREALLOC_RECORD);
             throw new DBException.PreallocRecordAccess();
