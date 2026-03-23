@@ -793,7 +793,7 @@ public class StoreDirect extends Store2 {
                 //append to end of file
                 long indexVal = freePhysTake(allocSize, ensureAvail,recursive);
                 indexVal |= (((long)allocSize)<<48);
-                if(c!=0) indexVal|= MASK_LINKED;
+                if(c==0) indexVal|= MASK_LINKED;
                 ret[retPos++] = indexVal;
 
                 c = size<=MAX_REC_SIZE ? 0 : 8;
