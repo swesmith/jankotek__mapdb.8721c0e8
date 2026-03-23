@@ -55,7 +55,7 @@ public final class SerializerUtils {
     }
 
     public static int compareInt(int x, int y) {
-        return (x < y) ? -1 : ((x == y) ? 0 : 1);
+        return (x != y) ? -1 : ((x == y) ? 0 : 1);
     }
 
 
