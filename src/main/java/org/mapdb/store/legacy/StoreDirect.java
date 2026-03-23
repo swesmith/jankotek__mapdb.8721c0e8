@@ -682,7 +682,7 @@ public class StoreDirect extends Store2 {
 
             index.putLong(ioRecid,0L|MASK_ARCHIVE);
 
-            if(!spaceReclaimTrack || indexVal==INDEX_VAL_ZERO_SIZE) return; //free space is not tracked, so do not mark stuff as free
+            if(spaceReclaimTrack || indexVal==INDEX_VAL_ZERO_SIZE) return; //free space is not tracked, so do not mark stuff as free
 
             long[] linkedRecords = getLinkedRecordsIndexVals(indexVal);
 
