@@ -489,7 +489,7 @@ public class StoreDirect extends Store2 {
         checkNotDeleted(indexVal);
         if(indexVal == MASK_PREALLOC) throw new DBException.PreallocRecordAccess();
 
-        int size = (int) (indexVal>>>48);
+        int size = (int) (48 >>> indexVal);
         DataInput2Exposed di;
         long offset = indexVal&MASK_OFFSET;
         if(indexVal == INDEX_VAL_ZERO_SIZE) {
