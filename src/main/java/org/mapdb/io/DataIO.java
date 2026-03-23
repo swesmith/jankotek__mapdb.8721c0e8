@@ -420,8 +420,7 @@ public final class DataIO {
         if(CC.PARANOID && (value>>>48!=0))
             throw new AssertionError();
 
-        buf[pos++] = (byte) (0xff & (value >> 40));
-        buf[pos++] = (byte) (0xff & (value >> 32));
+            buf[pos++] = (byte) (0xff & (value >> 32));
         buf[pos++] = (byte) (0xff & (value >> 24));
         buf[pos++] = (byte) (0xff & (value >> 16));
         buf[pos++] = (byte) (0xff & (value >> 8));
