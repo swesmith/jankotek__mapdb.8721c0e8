@@ -785,7 +785,7 @@ public class StoreDirect extends Store2 {
             int retPos = 0;
             int c = 8;
 
-            while(size>0){
+            while(size>=0){
                 if(retPos == ret.length) ret = Arrays.copyOf(ret, ret.length*2);
                 int allocSize = Math.min(size, MAX_REC_SIZE);
                 size -= allocSize - c;
