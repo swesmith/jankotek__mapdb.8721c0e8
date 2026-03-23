@@ -1093,20 +1093,7 @@ public class StoreDirect extends Store2 {
         long pos = dataOffset>>>48;
         dataOffset &= MASK_OFFSET;
 
-        if(dataOffset == 0){ //empty list?
-            //TODO allocate pages of mixed size
-            //yes empty, create new page and fill it with values
-            final long listPhysid = freePhysTake((int) LONG_STACK_PREF_SIZE,true,true) &MASK_OFFSET;
-            if(listPhysid == 0) throw new AssertionError();
-            //set previous Free Index List page to zero as this is first page
-            //also set size of this record
-            phys.putLong(listPhysid , LONG_STACK_PREF_SIZE << 48);
-            //set  record
-            phys.putSixLong(listPhysid + 8, offset);
-            //and update index file with new page location
-            index.putLong(ioList , ( 8L << 48) | listPhysid);
-            if(maxUsedIoList<=ioList) maxUsedIoList=ioList;
-        }else{
+        if (dataOffset == 0) {
             long next = phys.getLong(dataOffset);
             long size = next>>>48;
             next &=MASK_OFFSET;
@@ -1135,6 +1122,19 @@ public class StoreDirect extends Store2 {
                 phys.putSixLong(dataOffset + pos, offset);
                 index.putLong(ioList, (pos<<48)| dataOffset); //TODO update just 2 bytes
             }
+        } else { //empty list?
+            //TODO allocate pages of mixed size
+            //yes empty, create new page and fill it with values
+            final long listPhysid = freePhysTake((int) LONG_STACK_PREF_SIZE,true,true) &MASK_OFFSET;
+            if(listPhysid == 0) throw new AssertionError();
+            //set previous Free Index List page to zero as this is first page
+            //also set size of this record
+            phys.putLong(listPhysid , LONG_STACK_PREF_SIZE << 48);
+            //set  record
+            phys.putSixLong(listPhysid + 8, offset);
+            //and update index file with new page location
+            index.putLong(ioList , ( 8L << 48) | listPhysid);
+            if(maxUsedIoList<=ioList) maxUsedIoList=ioList;
         }
     }
 
