@@ -523,8 +523,7 @@ public class StoreDirect extends Store2 {
             ByteBuffer buf2 = ByteBuffer.wrap(buf);
             buf2.limit(pos);
             di = new DataInput2Exposed(buf2);
-            size = pos;
-        }
+                }
         return deserialize(serializer, size, di);
     }
 
