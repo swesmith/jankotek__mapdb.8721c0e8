@@ -734,8 +734,7 @@ public class StoreDirect extends Store2 {
         try{
             R ret = get2(ioRecid, serializer);
             boolean eq = serializer.equals(ret,expectedOldRecord);
-            if(eq)
-                delete(recid, serializer);
+        
             return eq;
         } catch (IOException e) {
             throw new IOError(e);
