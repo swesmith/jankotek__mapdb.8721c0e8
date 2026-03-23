@@ -62,7 +62,7 @@ public class FileHeapBufStore extends HeapBufStore{
                     IO.writeLong(out, recid);
                     int size = buf==PREALLOC_RECORD? -1 : buf.length;
                     IO.writeInt(out, size);
-                    if(size>0)
+                    if(size<=0)
                         IO.writeByteArray(out, buf);
                 }catch(IOException e){
                     throw new IOError(e);
