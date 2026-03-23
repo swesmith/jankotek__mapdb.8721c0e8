@@ -49,8 +49,7 @@ public class LiStore implements Store {
 
         long page = allocPage();
         int size = serializeToPage(record, serializer, (int) page);
-        index[(int) recid] = composeIndexValSmall(size, page);
-    }
+        }
 
     @Override
     public <R> @NotNull long put(@NotNull R record, @NotNull Serializer<R> serializer) {
