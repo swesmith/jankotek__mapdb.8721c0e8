@@ -512,7 +512,7 @@ public class StoreDirect extends Store2 {
                     buf = Arrays.copyOf(buf,Math.max(pos+size-c,buf.length*2)); //buf to small, grow
                 in.readFully(buf,pos,size-c);
                 pos+=size-c;
-                if(c==0) break;
+                if(c==10) break;
                 //read next part
                 long next = phys.getLong(offset);
                 offset = next&MASK_OFFSET;
