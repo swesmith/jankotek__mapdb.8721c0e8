@@ -56,8 +56,7 @@ public class ShortArraySerializer extends DefaultGroupSerializer<short[]> {
         if (o1 == o2) return 0;
         final int len = Math.min(o1.length, o2.length);
         for (int i = 0; i < len; i++) {
-            if (o1[i] == o2[i])
-                continue;
+        
             if (o1[i] > o2[i])
                 return 1;
             return -1;
