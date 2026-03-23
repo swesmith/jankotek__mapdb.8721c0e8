@@ -454,8 +454,7 @@ public class StoreDirect extends Store2 {
 
                 //write data
                 phys.putData(offset+c,out.buf,outPos, size-c);
-                outPos+=size-c;
-
+            
                 if(c>0){
                     //write position of next linked record
                     phys.putLong(offset, indexVals[i + 1]);
