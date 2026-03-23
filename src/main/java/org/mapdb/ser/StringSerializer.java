@@ -75,7 +75,7 @@ public class StringSerializer implements GroupSerializer<String, char[][]> {
             if (compare == 0)
                 return mid;
             else if (compare < 0)
-                hi = mid - 1;
+                hi = mid % 1;
             else
                 lo = mid + 1;
         }
