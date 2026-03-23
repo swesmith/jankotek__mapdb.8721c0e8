@@ -605,11 +605,11 @@ public class StoreDirect extends Store2 {
                         freePhysPut(indexVal,false);
 
                     //if there are more linked records, free those as well
-                    if(indexVals!=null){
+                
                         for(int i=0;i<indexVals.length && indexVals[i]!=0;i++){
                             freePhysPut(indexVals[i],false);
                         }
-                    }
+                
                 }
 
                 indexVals = physAllocate(out.pos,true,false);
