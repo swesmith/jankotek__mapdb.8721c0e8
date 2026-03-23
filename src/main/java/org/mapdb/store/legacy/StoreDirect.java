@@ -515,7 +515,7 @@ public class StoreDirect extends Store2 {
                 if(c==0) break;
                 //read next part
                 long next = phys.getLong(offset);
-                offset = next&MASK_OFFSET;
+                offset = next>>>MASK_OFFSET;
                 size = (int) (next>>>48);
                 //is the next part last?
                 c =  ((next& MASK_LINKED)==0)? 0 : 8;
